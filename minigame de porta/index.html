@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEGURE A PORTA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Canvas Three.js -->
+<canvas id="gameCanvas"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="bloodOverlay"></div>
+  <div id="impactFlash"></div>
+  <div id="phaseLabel">Fase I — Primeiros Sinais</div>
+  <div id="timer">00:00</div>
+  <div id="resistBar">
+    <div id="resistLabel">Resistência da Porta</div>
+    <div id="resistOuter"><div id="resistFill"></div></div>
+  </div>
+  <div id="instruction">CLIQUE RAPIDAMENTE para segurar a porta</div>
+  <div id="chantText">ia ia... ftaghn...</div>
+</div>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+
+<!-- Tela Inicial -->
+<div id="titleScreen">
+  <div id="titleBg"></div>
+  <div id="titleSymbol">☽⊕☾</div>
+  <div id="titleMain">Segure a Porta</div>
+  <div id="titleSub">Uma Experiência de Horror</div>
+  <div id="titleDesc">
+    Você está sozinho. A floresta está viva esta noite.<br>
+    Eles já sabem que você está aqui.
+  </div>
+  <button id="startBtn" onclick="startGame()">▶ Entrar na Cabana</button>
+  <div id="titleWarning">⚠ Recomenda-se fones de ouvido · Contém jumpscare</div>
+</div>
+
+<!-- Tela Final -->
+<div id="endScreen">
+  <div id="endTitle"></div>
+  <div id="endMsg"></div>
+  <button id="restartBtn" onclick="location.reload()">↺ Jogar Novamente</button>
+</div>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

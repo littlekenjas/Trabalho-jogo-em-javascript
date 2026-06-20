@@ -1,0 +1,218 @@
+/* --- Variáveis de Tema --- */
+:root {
+  --color-bg: #000;
+  --color-gold: #e8c880;
+  --color-accent: #ff4400;
+  --color-blood: #8b0000;
+  --color-text-dim: #906030;
+  --font-main: 'Georgia', serif;
+}
+
+/* --- Reset & Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-bg);
+  overflow: hidden;
+  font-family: var(--font-main);
+  cursor: none;
+}
+
+/* --- Camadas Principais --- */
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* --- Elementos HUD --- */
+#resistBar {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+#resistLabel {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #c0a060;
+  text-shadow: 0 0 8px var(--color-accent);
+  opacity: 0.85;
+}
+
+#resistOuter {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #5a3a1a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#resistFill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-blood), #cc3300, #ff6600);
+  transition: width 0.15s ease, background 0.3s;
+  border-radius: 2px;
+}
+
+#timer, #phaseLabel {
+  position: absolute;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px #ff2200;
+}
+
+#timer { top: 24px; right: 30px; color: #a07040; }
+#phaseLabel { top: 24px; left: 30px; color: #804020; }
+
+#instruction {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(180, 140, 80, 0.6);
+  text-align: center;
+}
+
+/* --- Efeitos Visuais --- */
+#vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+}
+
+#bloodOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: 
+    radial-gradient(ellipse at 0% 50%, rgba(120, 0, 0, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 50%, rgba(120, 0, 0, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(120, 0, 0, 0.55) 0%, transparent 50%);
+  transition: opacity 0.5s;
+}
+
+#impactFlash {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 80, 0, 0);
+  pointer-events: none;
+  transition: background 0.05s;
+}
+
+/* --- Telas (Title/End) --- */
+#titleScreen, #endScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+#titleScreen { z-index: 100; }
+#endScreen { z-index: 200; display: none; }
+
+#titleBg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(80, 20, 0, 0.6) 0%, transparent 70%),
+              radial-gradient(ellipse at 50% 100%, rgba(140, 40, 0, 0.4) 0%, transparent 60%);
+  animation: flicker 3s infinite;
+}
+
+/* --- Tipografia & Botões --- */
+#titleMain {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 900;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  text-shadow: 0 0 40px var(--color-accent), 0 0 80px #cc2200, 0 2px 0 #3a1a00;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+#startBtn, #restartBtn {
+  position: relative;
+  z-index: 1;
+  padding: 16px 60px;
+  background: transparent;
+  border: 1px solid #804020;
+  color: var(--color-gold);
+  font-family: var(--font-main);
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  outline: none;
+}
+
+#startBtn:hover, #restartBtn:hover {
+  background: rgba(120, 40, 0, 0.3);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 30px rgba(255, 100, 0, 0.3);
+}
+
+/* --- Cursor & Elementos Adicionais --- */
+#cursor {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(200, 150, 80, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, border-color 0.2s;
+}
+
+#cursor.pressing {
+  transform: translate(-50%, -50%) scale(0.6);
+  border-color: rgba(255, 80, 0, 0.9);
+  background: rgba(255, 60, 0, 0.15);
+}
+
+/* --- Animações --- */
+@keyframes flicker { 
+  0%, 100% { opacity: 1; } 
+  48% { opacity: 0.95; } 
+  50% { opacity: 0.7; } 
+  52% { opacity: 0.98; } 
+  80% { opacity: 0.9; } 
+}
+
+@keyframes pulse { 
+  0%, 100% { transform: scale(1); } 
+  50% { transform: scale(1.08); } 
+}
